@@ -36,6 +36,11 @@ const RISE_CM = 6
 const REVEAL_SECONDS = 1.2
 const RIBBON_W = 40
 const RIBBON_H = 15
+// Ribbon band centre line (flipped art): ends ~(+-14, -1.2), middle ~(0, +1.9) => circle fit
+const ARC_RADIUS_CM = 27
+const ARC_CENTER_Y_CM = 1.0 - 27
+const ARC_TEXT_SPAN_CM = 25
+const LETTER_COLOR = new vec4(1.0, 0.95, 0.8, 1)
 
 @component
 export class TreeDecoratorBannerUI extends BaseScriptComponent {
@@ -65,7 +70,7 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
 
   private root!: SceneObject
   private panel!: SceneObject
-  private text!: Text
+  private letters: Text[] = []
   private plate: RoundedRectangle | null = null
   private cameraTransform: Transform | null = null
   private cancelTween: (() => void) | null = null
@@ -96,16 +101,8 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
     }
 
     // Raw Text at +DYNAMIC_TEXT_Z_OFFSET (helper applies it), transform scale stays 1.
-    this.text = dynamicText(this.panel, BANNER_TEXT, "Title1", BANNER_W, BANNER_H, {
-      distanceCm: TEXT_SIZE_DISTANCE_EQUIV_CM,
-      color: this.withAlpha(COLORS.textWarm, 0),
-      font: this.font ? this.font : undefined,
-      asFlexItem: false
-    })
-    // Soft warm outline for legibility (bright amber — additive display, no dark shadow).
-    this.text.outlineSettings.enabled = true
-    this.text.outlineSettings.size = 0.15
-    this.text.outlineSettings.fill.color = this.outlineColor(0)
+    // One Text per letter, laid along the ribbon's upward arch.
+    this.buildArchedText()
 
     // Single persistent billboard driver; no-op while hidden or without a camera.
     this.createEvent("UpdateEvent").bind(() => this.billboard())
@@ -173,6 +170,44 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
     }
   }
 
+  /** Letters on a circular arc matching the flipped ribbon band (centre high, ends low). */
+  private buildArchedText(): void {
+    const widthOf = (c: string): number => {
+      if (c === " ") return 0.32
+      if ("il'.,j".indexOf(c) >= 0) return 0.26
+      if ("mw".indexOf(c) >= 0) return 0.78
+      if (c === "G") return 0.74
+      if (c >= "A" && c <= "Z") return 0.66
+      return 0.52
+    }
+    const chars = BANNER_TEXT.split("")
+    const raw = chars.map(widthOf)
+    const total = raw.reduce((x, y) => x + y, 0)
+    const k = ARC_TEXT_SPAN_CM / total
+    let u = -ARC_TEXT_SPAN_CM / 2
+    for (let i = 0; i < chars.length; i++) {
+      const w = raw[i] * k
+      const mid = u + w / 2
+      u += w
+      if (chars[i] === " ") continue
+      const t = dynamicText(this.panel, chars[i], "Title1", Math.max(w * 2, 2), BANNER_H, {
+        distanceCm: TEXT_SIZE_DISTANCE_EQUIV_CM,
+        color: this.withAlpha(LETTER_COLOR, 0),
+        font: this.font ? this.font : undefined,
+        asFlexItem: false
+      })
+      t.outlineSettings.enabled = true
+      t.outlineSettings.size = 0.15
+      t.outlineSettings.fill.color = this.outlineColor(0)
+      const th = mid / ARC_RADIUS_CM
+      const tr = t.getSceneObject().getTransform()
+      const z = tr.getLocalPosition().z
+      tr.setLocalPosition(new vec3(ARC_RADIUS_CM * Math.sin(th), ARC_CENTER_Y_CM + ARC_RADIUS_CM * Math.cos(th), z))
+      tr.setLocalRotation(quat.fromEulerAngles(0, 0, -th))
+      this.letters.push(t)
+    }
+  }
+
   private buildRibbon(): void {
     if (!this.ribbonTexture || !this.ribbonMaterial) return
     try {
@@ -187,10 +222,10 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
       mb.topology = MeshTopology.Triangles
       mb.indexType = MeshIndexType.UInt16
       mb.appendVerticesInterleaved([
-        -w, -h, 0, 0, 0, 1, 0, 0,
-        w, -h, 0, 0, 0, 1, 1, 0,
-        w, h, 0, 0, 0, 1, 1, 1,
-        -w, h, 0, 0, 0, 1, 0, 1
+        -w, -h, 0, 0, 0, 1, 0, 1,
+        w, -h, 0, 0, 0, 1, 1, 1,
+        w, h, 0, 0, 0, 1, 1, 0,
+        -w, h, 0, 0, 0, 1, 0, 0
       ])
       mb.appendIndices([0, 1, 2, 0, 2, 3])
       mb.updateMesh()
@@ -217,8 +252,10 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
   private applyAlpha(a: number): void {
     this.curAlpha = a
     this.applyRibbon(a)
-    this.text.textFill.color = this.withAlpha(COLORS.textWarm, a)
-    this.text.outlineSettings.fill.color = this.outlineColor(a)
+    for (const t of this.letters) {
+      t.textFill.color = this.withAlpha(LETTER_COLOR, a)
+      t.outlineSettings.fill.color = this.outlineColor(a)
+    }
     if (this.plate) this.plate.backgroundColor = this.withAlpha(COLORS.goldGlow, PLATE_ALPHA * a)
   }
 
