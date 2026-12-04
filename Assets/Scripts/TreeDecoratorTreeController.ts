@@ -309,7 +309,8 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
     findSnapPointOnRay(origin: vec3, dir: vec3): NearestPoint | null {
         if (!this.spawned) return null;
         const d = dir.normalize();
-        const limit = this.getEffectiveSnapRadiusCm();
+        // generous: any release pointed at the tree (within ~its radius) hangs on the nearest free branch
+        const limit = Math.max(this.getEffectiveSnapRadiusCm(), TREE_BASE_RADIUS_CM * this.treeScale * 0.8);
         let best: NearestPoint | null = null;
         for (let i = 0; i < this.points.length; i++) {
             if (this.used[i]) continue;

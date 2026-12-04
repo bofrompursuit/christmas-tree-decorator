@@ -69,7 +69,7 @@
       {}
   InputLines:
     - '// @input bool debugColliders {"hint":"Wireframe every collider for hit-zone diagnosis (takes effect on preview restart)"}'
-    - '// @input bool debugAutoStart {"hint":"Skip the size selector and spawn a Tabletop tree on start (debug only)"}'
+    - '// @input bool debugAutoStart {"hint":"Skip the size selector and spawn a Small tree on start (debug only)"}'
     - '// @input bool debugAutoFinale {"hint":"Debug/demo: spawn a tree, hang a few decorations and light it automatically"}'
     - // @input AssignableType_1 treeController
     - // @input AssignableType_2 decorationController
