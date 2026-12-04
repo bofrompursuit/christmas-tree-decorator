@@ -9,7 +9,7 @@ export class DC4FinaleScenario extends Scenario {
   async run(): Promise<void> {
     await sleep(2000)
     const main = getMain()
-    await chooseSizeViaTile(main, "Tabletop")
+    await chooseSizeViaTile(main, "S")
     await sleep(1200)
     check(main.phase === "decorating" && main.paletteVisible, "decorating with palette visible")
     print("[TreeTest] DC4 paletteAlpha before=" + main.paletteAlpha.toFixed(2))

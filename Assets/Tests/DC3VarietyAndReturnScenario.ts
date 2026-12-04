@@ -7,7 +7,7 @@ export class DC3VarietyAndReturnScenario extends Scenario {
   async run(): Promise<void> {
     await sleep(2000)
     const main = getMain()
-    await chooseSizeViaTile(main, "Tabletop")
+    await chooseSizeViaTile(main, "S")
     check(main.phase === "decorating", "phase decorating")
     await sleep(1000)
 

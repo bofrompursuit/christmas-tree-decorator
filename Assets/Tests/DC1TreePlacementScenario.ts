@@ -12,7 +12,7 @@ export class DC1TreePlacementScenario extends Scenario {
     check(main.phase === "choosing", "initial phase choosing (got " + main.phase + ")")
     check(main.sizeSelectorVisible, "size selector visible at start")
     const floorY = main.treeController.floorY
-    for (const size of ["Tabletop", "S", "M", "L"]) {
+    for (const size of ["S", "M", "L"]) {
       await chooseSizeViaTile(main, size)
       const ts = main.getTreeState()
       const exp = EXPECTED[size]

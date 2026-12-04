@@ -1,4 +1,4 @@
-// TreeDecoratorSizeSelectorUI — passive tree-size picker (Tabletop / S / M / L).
+// TreeDecoratorSizeSelectorUI — passive tree-size picker (S / M / L).
 // Renders what is pushed (visibility, highlighted tile) and reports intent (onSizeSelected).
 // Holds no domain state beyond the visual halo highlight.
 
@@ -39,7 +39,6 @@ interface TileSpec {
 }
 
 const TILE_SPECS: TileSpec[] = [
-  {size: "Tabletop", label: "Tabletop\n50 cm", iconFile: "table_restaurant"},
   {size: "S", label: "Small\n1.2 m", iconFile: "park"},
   {size: "M", label: "Medium\n1.65 m", iconFile: "park"},
   {size: "L", label: "Large\n2.1 m", iconFile: "park"}
@@ -97,6 +96,7 @@ export class TreeDecoratorSizeSelectorUI extends BaseScriptComponent {
       })
       rows.push(row)
       for (let c = 0; c < 2; c++) {
+        if (r * 2 + c >= TILE_SPECS.length) break
         const spec = TILE_SPECS[r * 2 + c]
         const size = spec.size
         const tile = addTile(row, spec.label, TILE_W, TILE_H, () => this.handleTap(size), {

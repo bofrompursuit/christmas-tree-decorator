@@ -32,7 +32,7 @@ export class TreeDecoratorMain extends BaseScriptComponent {
     debugColliders: boolean = false;
 
     @input
-    @hint("Skip the size selector and spawn a Tabletop tree on start (debug only)")
+    @hint("Skip the size selector and spawn a Small tree on start (debug only)")
     debugAutoStart: boolean = false;
 
     @input
@@ -116,7 +116,7 @@ export class TreeDecoratorMain extends BaseScriptComponent {
             later.reset(1.0);
         }
         print("[TreeDecoratorMain] started; phase=choosing");
-        if (this.debugAutoStart || this.debugAutoFinale) this.selectSize(this.debugAutoFinale ? "S" : "Tabletop");
+        if (this.debugAutoStart || this.debugAutoFinale) this.selectSize("S");
         if (this.debugAutoFinale) {
             const ev = this.createEvent("DelayedCallbackEvent") as DelayedCallbackEvent;
             ev.bind(() => {
