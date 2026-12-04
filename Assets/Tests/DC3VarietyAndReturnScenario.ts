@@ -42,7 +42,7 @@ export class DC3VarietyAndReturnScenario extends Scenario {
       check(r.attached, kind + " attached")
       check(r.attachIndex === nearest.index, kind + " snapped to nearest point " + nearest.index + " (got " + r.attachIndex + ")")
       check(rec && rec.kind === kind, kind + " recorded")
-      check(d >= 0 && d < 3, kind + " within 3 cm of attach point (" + d.toFixed(2) + ")")
+      check(d >= 3.5 && d < 16, kind + " sits just outside the foliage, 3.5-16 cm off its attach point (" + d.toFixed(2) + ")")
     }
     check(main.attachedDecorations.length === before + 3, "attachedDecorations +3")
     const pos = main.attachedDecorations.slice(-3).map((r) => r.worldPos)

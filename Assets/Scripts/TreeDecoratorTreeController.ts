@@ -32,6 +32,9 @@ const TREE_PREFAB = requireAsset("../GeneratedMeshes/ChristmasTree.glb") as Obje
 const STAR_PREFAB = requireAsset("../GeneratedMeshes/CrystalStar.glb") as ObjectPrefab;
 const TABLE_PREFAB = requireAsset("../GeneratedMeshes/VirtualTable.glb") as ObjectPrefab;
 
+const SURFACE_OFFSET_CM = 4;   // +0.04 m off the foliage surface
+const DECOR_POP_SCALE = 1.3;   // hung decorations 1.3x so they pop
+
 @component
 export class TreeDecoratorTreeController extends BaseScriptComponent {
     @input
@@ -332,7 +335,7 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         return Math.min(this.treeScale, DECORATION_SCALE_CAP);
     }
 
-    attachDecoration(obj: SceneObject, index: number): vec3 {
+    attachDecoration(obj: SceneObject, index: number, hangHeightCm: number = 0): vec3 {
         if (!obj || isNull(obj) || index < 0 || index >= this.points.length || !this.decorationsHolder) {
             print("[TreeController] attachDecoration rejected index=" + index);
             return obj && !isNull(obj) ? obj.getTransform().getWorldPosition() : vec3.zero();
@@ -341,8 +344,15 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         let dir = new vec3(local.x, 0, local.z);
         if (dir.length < 1e-4) dir = new vec3(0, 0, 1);
         dir = dir.normalize();
-        const pos = local.add(dir.uniformScale(0.8));
-        const s = this.getDecorationScale() / Math.max(1e-4, this.treeScale);
+        // outward cone-surface normal (radial + slope), offset 4 cm plus clearance for the
+        // cone widening under a hanging decoration, so nothing sinks into the foliage
+        const slope = TREE_BASE_RADIUS_CM / TREE_HEIGHT_CM;
+        const normal = dir.add(vec3.up().uniformScale(slope)).normalize();
+        const ts = Math.max(1e-4, this.treeScale);
+        const worldScale = this.getDecorationScale() * DECOR_POP_SCALE;
+        const clearanceCm = SURFACE_OFFSET_CM + slope * hangHeightCm * worldScale;
+        const pos = local.add(normal.uniformScale(clearanceCm / ts));
+        const s = worldScale / ts;
 
         obj.setParent(this.decorationsHolder);
         const t = obj.getTransform();

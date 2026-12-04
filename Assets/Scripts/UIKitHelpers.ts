@@ -34,13 +34,13 @@ export interface ButtonVariant {
 
 // Luminous festive palette (additive display: bright = visible, dark = transparent).
 export const COLORS = {
-  panel: new vec4(0.16, 0.42, 0.26, 0.55), // evergreen glass
+  panel: new vec4(0.08, 0.26, 0.15, 0.88), // deep evergreen, near-opaque for contrast in bright rooms
   panelBorder: new vec4(1.0, 0.85, 0.45, 0.9), // warm gold rim
   card: new vec4(0.85, 0.95, 0.88, 0.18), // frosted light slot
   gold: new vec4(1.0, 0.78, 0.3, 1.0),
   goldGlow: new vec4(1.0, 0.72, 0.25, 0.6),
   highlight: new vec4(1.0, 0.9, 0.55, 0.95), // selection halo
-  text: new vec4(1.0, 0.98, 0.92, 1.0), // snowy cream
+  text: new vec4(1.0, 1.0, 1.0, 1.0), // pure white for maximum contrast
   textWarm: new vec4(1.0, 0.86, 0.55, 1.0), // warm gold text
   red: new vec4(0.95, 0.22, 0.25, 1.0),
   silver: new vec4(0.86, 0.88, 0.92, 1.0),

@@ -52,6 +52,11 @@ interface DecoItem {
     grabStart: vec3;
 }
 
+const POP_SEC = 0.35;
+const SPARKLE_SEC = 0.6;
+const SPARKLE_COUNT = 12;
+const SPARKLE_RADIUS_CM = 9;
+
 @component
 export class TreeDecoratorDecorationController extends BaseScriptComponent {
     @input returnDurationSec: number = 0.5;
@@ -189,7 +194,57 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
     }
 
     // ---------------- per-frame ----------------
+    // ---- snap feedback: bouncy pop (0.8 -> 1.15 -> 1.0) + gold sparkle burst ----
+    private pops: { obj: SceneObject; t: number }[] = [];
+    private sparks: { obj: SceneObject; dir: vec3; origin: vec3; t: number; mat: Material | null }[] = [];
+
+    private stepFeedback(): void {
+        const dt = getDeltaTime();
+        for (let i = this.pops.length - 1; i >= 0; i--) {
+            const p = this.pops[i];
+            p.t += dt;
+            const u = Math.min(1, p.t / POP_SEC);
+            const s = u < 0.45 ? 0.8 + (1.15 - 0.8) * (u / 0.45) : 1.15 + (1.0 - 1.15) * ((u - 0.45) / 0.55);
+            if (!isNull(p.obj)) p.obj.getTransform().setLocalScale(new vec3(s, s, s));
+            if (u >= 1) this.pops.splice(i, 1);
+        }
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+            const sp = this.sparks[i];
+            sp.t += dt;
+            const u = Math.min(1, sp.t / SPARKLE_SEC);
+            if (!isNull(sp.obj)) {
+                const e = 1 - (1 - u) * (1 - u);
+                sp.obj.getTransform().setWorldPosition(sp.origin.add(sp.dir.uniformScale(SPARKLE_RADIUS_CM * e)));
+                const k = 1 - u;
+                if (sp.mat) sp.mat.mainPass.baseColor = new vec4(1.0 * k, 0.85 * k, 0.35 * k, 1);
+            }
+            if (u >= 1) {
+                if (!isNull(sp.obj)) sp.obj.destroy();
+                this.sparks.splice(i, 1);
+            }
+        }
+    }
+
+    private sparkleAt(pos: vec3): void {
+        const mesh = this.getDotMesh();
+        const src = (this.glowMaterial && !isNull(this.glowMaterial)) ? this.glowMaterial : null;
+        if (!mesh || !src) return;
+        for (let i = 0; i < SPARKLE_COUNT; i++) {
+            const o = global.scene.createSceneObject("SnapSparkle");
+            const rmv = o.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+            rmv.mesh = mesh;
+            const m = src.clone();
+            rmv.mainMaterial = m;
+            o.getTransform().setWorldPosition(pos);
+            o.getTransform().setWorldScale(vec3.one().uniformScale(1.6));
+            let d = new vec3(Math.random() - 0.5, Math.random() - 0.3, Math.random() - 0.5);
+            d = d.length > 1e-3 ? d.normalize() : vec3.up();
+            this.sparks.push({ obj: o, dir: d, origin: pos, t: 0, mat: m });
+        }
+    }
+
     private onUpdate(): void {
+        this.stepFeedback();
         if (!this.provider) return;
         for (const k of DECORATION_KINDS) {
             const it = this.slots[k];
@@ -253,7 +308,7 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
 
         const collider = wrapper.createComponent("Physics.ColliderComponent") as ColliderComponent;
         const box = Shape.createBoxShape();
-        const side = fitCm + 1;
+        const side = (fitCm + 1) * 1.25; // +25% grab area for small hands
         box.size = new vec3(side, side, side);
         collider.shape = box;
         collider.fitVisual = false;
@@ -359,7 +414,7 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
             it.wrapper.enabled = true;
             tr.setLocalScale(vec3.one());
             this.applyVisualScale(it);
-            const placed = this.tree!.attachDecoration(it.wrapper, snap.index);
+            const placed = this.tree!.attachDecoration(it.wrapper, snap.index, DECORATION_AABB_CM[it.kind].y);
             // hang from the top (loop/hook) instead of sitting centred on the branch
             it.visual.getTransform().setLocalPosition(new vec3(0, -DECORATION_AABB_CM[it.kind].y / 2, 0));
             const rec: AttachRecord = { kind: it.kind, attachIndex: snap.index, worldPos: placed };
@@ -375,6 +430,8 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
                 this.slots[it.kind] = null;
                 this.trySpawnSlot(it.kind);
             }
+            this.pops.push({ obj: it.visual, t: 0 });
+            this.sparkleAt(placed);
             print("[Decoration] attached " + it.kind + " #" + snap.index + " at " + v3str(placed));
             this.attachedEvent.invoke(rec);
             return { attached: true, attachIndex: snap.index, returning: false };

@@ -42,7 +42,7 @@ const ROOT_GAP = 0.9
 const INNER_W = PANEL_W - 2 * PAD_X
 
 const SLOT_SIZE = 6.5
-const CAPTION_H = 1.6
+const CAPTION_H = 2.4
 const SLOT_CELL_H = SLOT_SIZE + 1.8
 const SLOT_GAP = 0.8
 const GRID_W = 3 * SLOT_SIZE + 2 * SLOT_GAP
@@ -51,8 +51,8 @@ const ANCHOR_Z = 2.0
 
 const LIGHT_CELL_W = 19.5
 const LIGHT_CELL_H = 6.5
-const LIGHT_BTN_W = 18
-const LIGHT_BTN_H = 5
+const LIGHT_BTN_W = 21
+const LIGHT_BTN_H = 6.5
 
 const FADE_S = 0.35
 const SCALE_FROM = 0.95
@@ -187,9 +187,9 @@ export class TreeDecoratorDecorationPaletteUI extends BaseScriptComponent {
         variant: {shape: "Capsule", style: "Primary"},
         leadingIcon: starsIcon,
         iconSizeCM: starsIcon ? 2.4 : undefined,
-        role: "Headline2",
+        role: "HeadlineXL",
         distanceCm: DIST,
-        textColor: COLORS.text,
+        textColor: new vec4(1, 1, 1, 1),
         name: "LightTreeButton"
       }
     )
@@ -231,7 +231,7 @@ export class TreeDecoratorDecorationPaletteUI extends BaseScriptComponent {
     )
     const haloRect = tile.halo.getComponent(RoundedRectangle.getTypeName()) as RoundedRectangle | null
     if (haloRect) haloRect.blendMode = RoundedRectBlendMode.Normal
-    addLabel(slotCol, SLOT_CAPTIONS[kind], "Caption", SLOT_SIZE, CAPTION_H, {
+    addLabel(slotCol, SLOT_CAPTIONS[kind], "Headline1", SLOT_SIZE, CAPTION_H, {
       distanceCm: DIST,
       color: COLORS.text
     })

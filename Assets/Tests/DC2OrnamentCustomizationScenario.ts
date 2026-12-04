@@ -61,7 +61,7 @@ export class DC2OrnamentCustomizationScenario extends Scenario {
     check(rec.kind === "Ornament" && rec.color === "gold" && rec.stampKind === "letter" && rec.stampValue === "B",
       "attached record keeps color/stamp (" + rec.color + " " + rec.stampKind + ":" + rec.stampValue + ")")
     const d = rec.worldPos.distance(main.getAttachPointWorld(r.attachIndex))
-    check(d < 3, "attached ornament within 3 cm of its attach point (" + d.toFixed(2) + " cm)")
+    check(d >= 3.5 && d < 16, "attached ornament sits just outside the foliage, 3.5-16 cm off its attach point (" + d.toFixed(2) + " cm)")
     check(!main.ornamentPreviewVisible, "preview hidden after attach")
   }
 }
