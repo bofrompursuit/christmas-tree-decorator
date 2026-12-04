@@ -21,7 +21,7 @@ export class TreeDecoratorPaletteFollow extends BaseScriptComponent {
 
   @input
   @hint("Offset in camera yaw frame: +x right, +y up, -z forward (cm)")
-  followOffset: vec3 = new vec3(14, -10, -38);
+  followOffset: vec3 = new vec3(12, -6, -65);
 
   @input
   @widget(new SliderWidget(0.5, 15, 0.5))
