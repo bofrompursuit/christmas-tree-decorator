@@ -44,6 +44,10 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
     floorY: number = -160;
 
     @input
+    @hint("Show the virtual table stand-in; when off, the Tabletop tree stands on the floor")
+    useVirtualTable: boolean = false;
+
+    @input
     @hint("Tabletop tree distance in front of the user (cm)")
     tabletopDistanceCm: number = 70;
 
@@ -117,8 +121,8 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
                 table.getTransform().setLocalPosition(vec3.zero());
             }
             this.virtualTable.enabled = true;
-        } else {
-            print("[TreeController] WARN: virtualTable not wired");
+        } else if (this.virtualTable && !isNull(this.virtualTable)) {
+            this.virtualTable.enabled = false;
         }
 
         this.generatePoints();
@@ -143,10 +147,12 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         const spec = SIZE_TABLE[size];
         this.size = size;
         this.treeScale = spec.scale;
-        this.onTable = spec.onTable;
+        this.onTable = spec.onTable && this.hasTable();
 
         let base: vec3;
-        if (size === "Tabletop") {
+        if (size === "Tabletop" && !this.hasTable()) {
+            base = new vec3(0, this.floorY, -this.floorTreeDistanceCm);
+        } else if (size === "Tabletop") {
             base = new vec3(0, this.floorY + TABLE_HEIGHT_CM, -this.tabletopDistanceCm);
         } else if (size === "L") {
             base = new vec3(0, this.floorY, -this.largeTreeDistanceCm);
@@ -375,7 +381,7 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
     }
 
     private hasTable(): boolean {
-        return !!this.virtualTable && !isNull(this.virtualTable);
+        return this.useVirtualTable && !!this.virtualTable && !isNull(this.virtualTable);
     }
 
     private hasRenderMesh(obj: SceneObject): boolean {

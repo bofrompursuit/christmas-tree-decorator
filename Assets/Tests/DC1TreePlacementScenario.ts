@@ -28,8 +28,9 @@ export class DC1TreePlacementScenario extends Scenario {
       check(measured > 0 && Math.abs(measured - exp) <= exp * 0.2,
         size + ": measured visual height " + measured.toFixed(1) + " within 20% of " + exp)
       if (size === "Tabletop") {
-        check(Math.abs(ts.basePos.y - -85) <= 1.5, size + ": base y " + ts.basePos.y.toFixed(1) + " ~ table top -85")
-        check(ts.onTable && ts.tableVisible, size + ": onTable + virtual table visible")
+        // virtual table removed: the Tabletop tree stands on the floor like S/M/L
+        check(Math.abs(ts.basePos.y - -160) <= 1.5, size + ": base y " + ts.basePos.y.toFixed(1) + " ~ floor -160")
+        check(!ts.onTable && !ts.tableVisible, size + ": on floor, no table")
       } else {
         check(Math.abs(ts.basePos.y - floorY) <= 1.5, size + ": base y " + ts.basePos.y.toFixed(1) + " ~ floorY " + floorY)
         check(!ts.onTable && !ts.tableVisible, size + ": on floor, table hidden")

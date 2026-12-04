@@ -692,6 +692,7 @@
   ScriptAsset: !<reference> 5c68c767-34b0-4caa-8399-27d244fd4463
   ScriptInputsDefault:
     floorY: true
+    useVirtualTable: true
     tabletopDistanceCm: true
     floorTreeDistanceCm: true
     largeTreeDistanceCm: true
@@ -703,6 +704,7 @@
     "":
       virtualTable: !<reference.SceneObject> 3ac2eb0f-d165-4804-a473-a4f4f3af8d71
       floorY: !<float> -160.000000
+      useVirtualTable: false
       tabletopDistanceCm: !<float> 70.000000
       floorTreeDistanceCm: !<float> 100.000000
       largeTreeDistanceCm: !<float> 110.000000
@@ -1129,7 +1131,7 @@
   PrefabRemaps:
     []
   Name: VirtualTable
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -160.000000, z: -65.000000}

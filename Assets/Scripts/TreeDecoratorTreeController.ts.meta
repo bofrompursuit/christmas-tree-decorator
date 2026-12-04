@@ -35,6 +35,7 @@
     largeTreeDistanceCm: false
     snapRadiusCm: false
     tabletopDistanceCm: false
+    useVirtualTable: false
     virtualTable: false
   ScriptTypesHidden:
     {}
@@ -47,6 +48,7 @@
   DefaultScriptInputs:
     - virtualTable: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       floorY: !<float> -160.000000
+      useVirtualTable: false
       tabletopDistanceCm: !<float> 70.000000
       floorTreeDistanceCm: !<float> 100.000000
       largeTreeDistanceCm: !<float> 110.000000
@@ -58,6 +60,7 @@
   InputLines:
     - '// @input SceneObject virtualTable {"hint":"Authored VirtualTable root"}'
     - '// @input float floorY = -160 {"hint":"World Y of the floor (cm)"}'
+    - '// @input bool useVirtualTable {"hint":"Show the virtual table stand-in; when off, the Tabletop tree stands on the floor"}'
     - '// @input float tabletopDistanceCm = 70 {"hint":"Tabletop tree distance in front of the user (cm)"}'
     - '// @input float floorTreeDistanceCm = 100 {"hint":"S and M floor tree distance (cm)"}'
     - '// @input float largeTreeDistanceCm = 110 {"hint":"L floor tree distance (cm)"}'

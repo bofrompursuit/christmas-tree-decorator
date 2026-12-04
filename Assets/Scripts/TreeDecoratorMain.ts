@@ -289,6 +289,7 @@ export class TreeDecoratorMain extends BaseScriptComponent {
         this.state.setPhase("finale");
         this.closeCustomizer();
         this.decorationController.setInteractionEnabled(false);
+        this.call("tree.dragOff", () => this.treeController.setDragEnabled(false));
         this.call("follow.fadeOut", () => this.paletteFollow.fadeOut());
         this.call("palette.hide", () => this.decorationPaletteUI.hide(true));
         this.call("finaleFX.start", () => this.finaleFX.startFinale(this.treeController.getStarWorldPos(), this.treeController.getTreeScale()));
@@ -303,6 +304,7 @@ export class TreeDecoratorMain extends BaseScriptComponent {
     editTree(): void {
         if (this.state.phase !== "finale") { print("[TreeDecoratorMain] editTree ignored in phase " + this.state.phase); return; }
         this.state.setPhase("decorating");
+        this.call("tree.dragOn", () => this.treeController.setDragEnabled(true));
         this.call("finaleFX.stop", () => this.finaleFX.stopFinale());
         this.call("banner.hide", () => this.bannerUI.hide());
         this.call("editTree.hide", () => this.editTreeUI.hide());

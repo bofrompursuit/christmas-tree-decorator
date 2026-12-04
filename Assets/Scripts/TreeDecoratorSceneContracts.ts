@@ -95,7 +95,7 @@ export interface Pose {
 }
 
 export const BANNER_POSES: { [size: string]: { x: number; y: number; z: number; scale: number } } = {
-    Tabletop: { x: 0, y: -10, z: -75, scale: 1.0 },
+    Tabletop: { x: 0, y: -25, z: -90, scale: 1.0 },
     S: { x: 0, y: -12, z: -100, scale: 1.33 },
     M: { x: 0, y: 12, z: -75, scale: 1.33 },
     L: { x: 0, y: 2, z: -60, scale: 1.0 },
