@@ -1221,6 +1221,8 @@
     "":
       font: !<reference.Font> 00000000-0000-0000-0000-000000000000
       cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      ribbonTexture: !<reference.Texture> 224c7ef8-38ca-47c1-b387-8e94add7f67a
+      ribbonMaterial: !<reference.Material> a8cb9871-5c98-43be-a329-40933b4215be
   ScriptTypes:
     "":
       {}
@@ -1647,12 +1649,14 @@
   ScriptInputsDefault:
     debugColliders: true
     debugAutoStart: true
+    debugAutoFinale: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       debugColliders: false
       debugAutoStart: false
+      debugAutoFinale: false
       treeController: !<MappingBased.AssignableType_1> 239bd352-c0e9-48d1-8018-b5ea5d8a9eb0
       decorationController: !<MappingBased.AssignableType_2> 7a05a5f6-95b3-476d-b844-1986af14fff5
       paletteFollow: !<MappingBased.AssignableType_3> 54229797-8acc-482f-a403-14b252535e30

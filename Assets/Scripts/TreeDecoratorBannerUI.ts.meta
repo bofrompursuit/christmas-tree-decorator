@@ -31,6 +31,8 @@
   ScriptInputsHidden:
     cameraObject: false
     font: false
+    ribbonMaterial: false
+    ribbonTexture: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -42,9 +44,13 @@
   DefaultScriptInputs:
     - font: !<reference.Font> 00000000-0000-0000-0000-000000000000
       cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      ribbonTexture: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      ribbonMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
     - '// @input Asset.Font font {"hint":"Optional warm festive serif font; default font is used when unset"}'
     - '// @input SceneObject cameraObject {"hint":"Optional camera SceneObject for billboarding; auto-discovered when unset"}'
+    - '// @input Asset.Texture ribbonTexture {"hint":"Red scroll ribbon art (black background = transparent with the additive material)"}'
+    - '// @input Asset.Material ribbonMaterial {"hint":"Additive unlit material for the glowing ribbon"}'

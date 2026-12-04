@@ -305,6 +305,24 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         return n.distance <= this.getEffectiveSnapRadiusCm() ? n : null;
     }
 
+    /** Nearest free attach point to a view ray (far pinch drops items at palette depth, not tree depth). */
+    findSnapPointOnRay(origin: vec3, dir: vec3): NearestPoint | null {
+        if (!this.spawned) return null;
+        const d = dir.normalize();
+        const limit = this.getEffectiveSnapRadiusCm();
+        let best: NearestPoint | null = null;
+        for (let i = 0; i < this.points.length; i++) {
+            if (this.used[i]) continue;
+            const w = this.getAttachPointWorld(i);
+            const rel = w.sub(origin);
+            const along = rel.dot(d);
+            if (along <= 0) continue;
+            const dist = rel.sub(d.uniformScale(along)).length;
+            if (dist <= limit && (!best || dist < best.distance)) best = { index: i, worldPos: w, distance: dist };
+        }
+        return best;
+    }
+
     getEffectiveSnapRadiusCm(): number {
         return this.snapRadiusCm * Math.min(this.treeScale, SNAP_RADIUS_SCALE_CAP);
     }
@@ -365,6 +383,16 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
             z = b.z - (this.floorTreeDistanceCm - SIZE_TABLE.M.distanceCm);
         } else if (size === "L") {
             z = b.z - (this.largeTreeDistanceCm - SIZE_TABLE.L.distanceCm);
+        }
+        if (this.spawned && size !== "L") {
+            // banner floats just above the star, wherever the tree was placed
+            const star = this.getStarWorldPos();
+            return { position: new vec3(star.x, star.y + 12 * b.scale, star.z), scale: b.scale };
+        }
+        if (this.spawned) {
+            // L: star is far above the view; keep chest level, in front of the placed tree
+            const base = this.getBaseWorldPos();
+            return { position: new vec3(base.x, b.y + yOff, base.z + 50), scale: b.scale };
         }
         return { position: new vec3(b.x, b.y + yOff, z), scale: b.scale };
     }

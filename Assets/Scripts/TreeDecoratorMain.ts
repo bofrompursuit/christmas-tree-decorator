@@ -35,6 +35,10 @@ export class TreeDecoratorMain extends BaseScriptComponent {
     @hint("Skip the size selector and spawn a Tabletop tree on start (debug only)")
     debugAutoStart: boolean = false;
 
+    @input
+    @hint("Debug/demo: spawn a tree, hang a few decorations and light it automatically")
+    debugAutoFinale: boolean = false;
+
     // ---- Controllers (wired by bootstrap) ----
     @input treeController!: TreeDecoratorTreeController;
     @input decorationController!: TreeDecoratorDecorationController;
@@ -112,7 +116,17 @@ export class TreeDecoratorMain extends BaseScriptComponent {
             later.reset(1.0);
         }
         print("[TreeDecoratorMain] started; phase=choosing");
-        if (this.debugAutoStart) this.selectSize("Tabletop");
+        if (this.debugAutoStart || this.debugAutoFinale) this.selectSize(this.debugAutoFinale ? "S" : "Tabletop");
+        if (this.debugAutoFinale) {
+            const ev = this.createEvent("DelayedCallbackEvent") as DelayedCallbackEvent;
+            ev.bind(() => {
+                const kinds = ["Ornament", "CandyCane", "WhiteDove", "Poinsettia", "Pinecone", "Tinsel"];
+                const pts = [3, 9, 14, 20, 26, 31];
+                for (let i = 0; i < kinds.length; i++) this.placeDecoration(kinds[i], this.getAttachPointWorld(pts[i]));
+                this.startFinale();
+            });
+            ev.reset(1.5);
+        }
     }
 
     private wireEvents(): void {

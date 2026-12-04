@@ -34,6 +34,8 @@ const BANNER_TEXT = "Season's Greetings"
 
 const RISE_CM = 6
 const REVEAL_SECONDS = 1.2
+const RIBBON_W = 40
+const RIBBON_H = 15
 
 @component
 export class TreeDecoratorBannerUI extends BaseScriptComponent {
@@ -46,6 +48,20 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
   @allowUndefined
   @hint("Optional camera SceneObject for billboarding; auto-discovered when unset")
   cameraObject: SceneObject
+
+  @input
+  @allowUndefined
+  @hint("Red scroll ribbon art (black background = transparent with the additive material)")
+  ribbonTexture: Texture
+
+  @input
+  @allowUndefined
+  @hint("Additive unlit material for the glowing ribbon")
+  ribbonMaterial: Material
+
+  private ribbonMat: Material | null = null
+  private curAlpha = 0
+  private litT = 0
 
   private root!: SceneObject
   private panel!: SceneObject
@@ -63,6 +79,9 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
     this.panel = obj(this.root, "Panel")
     // Canvas (Hierarchy sorting) so the plate and text never z-fight.
     ensureCanvas(this.panel, new vec2(PLATE_W, PLATE_H))
+
+    // Glowing red ribbon behind the text (additive: black art background disappears).
+    this.buildRibbon()
 
     // Faint gold glow plate at z = 0 (created first => sorts behind).
     try {
@@ -154,7 +173,50 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
     }
   }
 
+  private buildRibbon(): void {
+    if (!this.ribbonTexture || !this.ribbonMaterial) return
+    try {
+      const so = obj(this.panel, "Ribbon")
+      so.getTransform().setLocalPosition(new vec3(0, -1.2, -0.5))
+      const w = RIBBON_W / 2, h = RIBBON_H / 2
+      const mb = new MeshBuilder([
+        { name: "position", components: 3 },
+        { name: "normal", components: 3 },
+        { name: "texture0", components: 2 }
+      ])
+      mb.topology = MeshTopology.Triangles
+      mb.indexType = MeshIndexType.UInt16
+      mb.appendVerticesInterleaved([
+        -w, -h, 0, 0, 0, 1, 0, 0,
+        w, -h, 0, 0, 0, 1, 1, 0,
+        w, h, 0, 0, 0, 1, 1, 1,
+        -w, h, 0, 0, 0, 1, 0, 1
+      ])
+      mb.appendIndices([0, 1, 2, 0, 2, 3])
+      mb.updateMesh()
+      const rmv = so.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
+      rmv.mesh = mb.getMesh()
+      this.ribbonMat = this.ribbonMaterial.clone()
+      this.ribbonMat.mainPass.baseTex = this.ribbonTexture
+      this.ribbonMat.mainPass.baseColor = new vec4(0, 0, 0, 1)
+      rmv.mainMaterial = this.ribbonMat
+    } catch (e) {
+      print("[TreeDecoratorBannerUI] ribbon unavailable: " + e)
+      this.ribbonMat = null
+    }
+  }
+
+  /** Ribbon brightness: fades with alpha, then gently pulses so the banner reads as lit. */
+  private applyRibbon(a: number): void {
+    if (!this.ribbonMat) return
+    const pulse = 1.15 + 0.25 * Math.sin(this.litT * 2.4)
+    const k = a * pulse
+    this.ribbonMat.mainPass.baseColor = new vec4(k, k, k, 1)
+  }
+
   private applyAlpha(a: number): void {
+    this.curAlpha = a
+    this.applyRibbon(a)
     this.text.textFill.color = this.withAlpha(COLORS.textWarm, a)
     this.text.outlineSettings.fill.color = this.outlineColor(a)
     if (this.plate) this.plate.backgroundColor = this.withAlpha(COLORS.goldGlow, PLATE_ALPHA * a)
@@ -199,6 +261,10 @@ export class TreeDecoratorBannerUI extends BaseScriptComponent {
 
   /** Yaw-only: rotate the root so its +Z (text front) points toward the camera. */
   private billboard(): void {
+    if (this.visible) {
+      this.litT += getDeltaTime()
+      this.applyRibbon(this.curAlpha)
+    }
     if (!this.visible || !this.cameraTransform) return
     const tr = this.root.getTransform()
     const camPos = this.cameraTransform.getWorldPosition()

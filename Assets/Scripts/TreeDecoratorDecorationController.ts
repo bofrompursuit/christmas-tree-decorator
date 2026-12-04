@@ -341,7 +341,15 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
         if (!isNull(it.wrapper.getParent())) it.wrapper.setParentPreserveWorldTransform(null as SceneObject);
         tr.setWorldPosition(worldPos);
 
-        const snap = (this.tree && !isNull(this.tree) && this.tree.isSpawned()) ? this.tree.findSnapPoint(worldPos) : null;
+        let snap = (this.tree && !isNull(this.tree) && this.tree.isSpawned()) ? this.tree.findSnapPoint(worldPos) : null;
+        if (!snap && this.tree && !isNull(this.tree) && this.tree.isSpawned()) {
+            // far pinch / mouse drag: hang on the branch the user is pointing at
+            const cam = this.findCameraTransform();
+            if (cam) {
+                const o = cam.getWorldPosition();
+                snap = this.tree.findSnapPointOnRay(o, worldPos.sub(o));
+            }
+        }
         if (snap && snap.index >= 0) {
             it.attached = true;
             it.interactable.enabled = false;
@@ -509,6 +517,21 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
     private removeReturning(it: DecoItem): void {
         const i = this.returningItems.indexOf(it);
         if (i >= 0) this.returningItems.splice(i, 1);
+    }
+
+    private camT: Transform | null = null;
+    private findCameraTransform(): Transform | null {
+        if (this.camT) return this.camT;
+        const walk = (so: SceneObject): Transform | null => {
+            if (so.getComponent("Component.Camera")) return so.getTransform();
+            for (let i = 0; i < so.getChildrenCount(); i++) { const r = walk(so.getChild(i)); if (r) return r; }
+            return null;
+        };
+        for (let i = 0; i < global.scene.getRootObjectsCount(); i++) {
+            const r = walk(global.scene.getRootObject(i));
+            if (r) { this.camT = r; break; }
+        }
+        return this.camT;
     }
 
     private paletteItems(): DecoItem[] {
