@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/dff76f09-2153-4bb1-812c-b1d957d47e64>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> be448b1b-da26-4cfb-94c9-0881f9354d53
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> be448b1b-da26-4cfb-94c9-0881f9354d53
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c96b2d38-b232-4e0a-9450-ca3663e5e79a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c96b2d38-b232-4e0a-9450-ca3663e5e79a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 12c72b8b-f57d-44ce-a3e8-5e000ff3e0d5
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    glowMaterial: false
+    ornamentGold: false
+    ornamentGreen: false
+    ornamentRed: false
+    ornamentSilver: false
+    returnDurationSec: false
+    slotFitCm: false
+    stampTextColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - returnDurationSec: 0.500000
+      slotFitCm: 5.500000
+      ornamentRed: !<Vec4> {x: 0.860000, y: 0.100000, z: 0.130000, w: 1.000000}
+      ornamentGold: !<Vec4> {x: 1.000000, y: 0.780000, z: 0.250000, w: 1.000000}
+      ornamentSilver: !<Vec4> {x: 0.860000, y: 0.880000, z: 0.930000, w: 1.000000}
+      ornamentGreen: !<Vec4> {x: 0.180000, y: 0.720000, z: 0.320000, w: 1.000000}
+      stampTextColor: !<Vec4> {x: 1.000000, y: 0.960000, z: 0.820000, w: 1.000000}
+      glowMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input float returnDurationSec = 0.5
+    - // @input float slotFitCm = 5.5
+    - '// @input vec4 ornamentRed = {0.86,0.1,0.13,1} {"widget":"color"}'
+    - '// @input vec4 ornamentGold = {1,0.78,0.25,1} {"widget":"color"}'
+    - '// @input vec4 ornamentSilver = {0.86,0.88,0.93,1} {"widget":"color"}'
+    - '// @input vec4 ornamentGreen = {0.18,0.72,0.32,1} {"widget":"color"}'
+    - '// @input vec4 stampTextColor = {1,0.96,0.82,1} {"widget":"color"}'
+    - // @input Asset.Material glowMaterial

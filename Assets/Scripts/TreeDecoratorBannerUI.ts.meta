@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/d2a28865-808b-4dc2-b1a9-2e5bb001e39a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> fe2a5b93-1875-4a52-8346-35cc2f9a2518
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> fe2a5b93-1875-4a52-8346-35cc2f9a2518
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1b724bc3-ad6f-43f5-b7ad-f877bebf9aa0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1b724bc3-ad6f-43f5-b7ad-f877bebf9aa0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 37a91c1c-be81-4517-906f-b83e58fd615c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    font: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - font: !<reference.Font> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Font font {"hint":"Optional warm festive serif font; default font is used when unset"}'
+    - '// @input SceneObject cameraObject {"hint":"Optional camera SceneObject for billboarding; auto-discovered when unset"}'

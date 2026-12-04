@@ -1,0 +1,212 @@
+// TreeDecoratorBannerUI.ts — "Season's Greetings" banner revealed over the lit tree.
+//
+// Passive view: Main pushes reveal(targetWorldPos, scale) / hide(); the module holds no
+// domain state and emits no events. Attached by bootstrap to the scene root "BannerUI".
+//
+// Built against UIKit 4.0.0 / InteractionKit 4.0.0 / Lens Studio 5.25.1.26112106 via the
+// project-local helper ./UIKitHelpers (no flex layout here: a single centered text line
+// over an optional faint glow plate).
+
+import {
+  COLORS,
+  RoundedRectangle,
+  dynamicText,
+  ensureCanvas,
+  makeRect,
+  obj,
+  roleSize,
+  runTween
+} from "./UIKitHelpers"
+
+// Banner footprint at scale 1 (cm).
+const BANNER_W = 30
+const BANNER_H = 6
+const PLATE_W = 32
+const PLATE_H = 7
+const PLATE_ALPHA = 0.25
+
+// Text size: the line "Season's Greetings" (18 chars) should be ~28 cm wide at scale 1.
+// Em-square in cm ~= size / 43.886; average serif glyph advance ~= 0.5 em, so
+// width ~= 18 * 0.5 * size / 43.886 = 28  ->  size ~= 136.5.
+// roleSize("Title1", d) = 105 * d / 110  ->  d = 143 gives 136.5.
+const TEXT_SIZE_DISTANCE_EQUIV_CM = 143
+const BANNER_TEXT = "Season's Greetings"
+
+const RISE_CM = 6
+const REVEAL_SECONDS = 1.2
+
+@component
+export class TreeDecoratorBannerUI extends BaseScriptComponent {
+  @input
+  @allowUndefined
+  @hint("Optional warm festive serif font; default font is used when unset")
+  font: Font
+
+  @input
+  @allowUndefined
+  @hint("Optional camera SceneObject for billboarding; auto-discovered when unset")
+  cameraObject: SceneObject
+
+  private root!: SceneObject
+  private panel!: SceneObject
+  private text!: Text
+  private plate: RoundedRectangle | null = null
+  private cameraTransform: Transform | null = null
+  private cancelTween: (() => void) | null = null
+  private visible = false
+  private warnedNoCamera = false
+
+  onAwake(): void {
+    this.root = this.getSceneObject()
+
+    // The ONE host toggled for show/hide.
+    this.panel = obj(this.root, "Panel")
+    // Canvas (Hierarchy sorting) so the plate and text never z-fight.
+    ensureCanvas(this.panel, new vec2(PLATE_W, PLATE_H))
+
+    // Faint gold glow plate at z = 0 (created first => sorts behind).
+    try {
+      const plateSo = obj(this.panel, "GlowPlate")
+      this.plate = makeRect(plateSo, PLATE_W, PLATE_H, {
+        cornerRadius: 1.6,
+        color: this.withAlpha(COLORS.goldGlow, 0)
+      })
+    } catch (e) {
+      print("[TreeDecoratorBannerUI] glow plate unavailable, text only: " + e)
+      this.plate = null
+    }
+
+    // Raw Text at +DYNAMIC_TEXT_Z_OFFSET (helper applies it), transform scale stays 1.
+    this.text = dynamicText(this.panel, BANNER_TEXT, "Title1", BANNER_W, BANNER_H, {
+      distanceCm: TEXT_SIZE_DISTANCE_EQUIV_CM,
+      color: this.withAlpha(COLORS.textWarm, 0),
+      font: this.font ? this.font : undefined,
+      asFlexItem: false
+    })
+    // Soft warm outline for legibility (bright amber — additive display, no dark shadow).
+    this.text.outlineSettings.enabled = true
+    this.text.outlineSettings.size = 0.15
+    this.text.outlineSettings.fill.color = this.outlineColor(0)
+
+    // Single persistent billboard driver; no-op while hidden or without a camera.
+    this.createEvent("UpdateEvent").bind(() => this.billboard())
+    this.createEvent("OnStartEvent").bind(() => this.resolveCamera())
+
+    // Initial state: HIDDEN (no flex layout to wait for).
+    this.panel.enabled = false
+    this.visible = false
+
+    print("[TreeDecoratorBannerUI] built (text size " + roleSize("Title1", TEXT_SIZE_DISTANCE_EQUIV_CM).toFixed(1) + ")")
+  }
+
+  // ─── Public API ─────────────────────────────────────────────────────────
+
+  /** Fade in and float up ~6 cm (x scale) over ~1.2 s into targetWorldPos; stays up. */
+  public reveal(targetWorldPos: vec3, scale: number): void {
+    if (!this.panel || !targetWorldPos) {
+      print("[TreeDecoratorBannerUI] reveal ignored (not built or no target)")
+      return
+    }
+    const s = scale > 0 ? scale : 1
+    this.stopTween()
+
+    const tr = this.root.getTransform()
+    const start = targetWorldPos.sub(new vec3(0, RISE_CM * s, 0))
+    tr.setLocalScale(new vec3(s, s, s))
+    tr.setWorldPosition(start)
+    this.applyAlpha(0)
+
+    this.panel.enabled = true
+    this.visible = true
+    this.billboard()
+
+    this.cancelTween = runTween(
+      this,
+      REVEAL_SECONDS,
+      (t: number) => {
+        tr.setWorldPosition(vec3.lerp(start, targetWorldPos, t))
+        this.applyAlpha(t)
+      },
+      () => {
+        tr.setWorldPosition(targetWorldPos)
+        this.applyAlpha(1)
+        this.cancelTween = null
+      }
+    )
+  }
+
+  public hide(): void {
+    this.stopTween()
+    if (this.panel) this.panel.enabled = false
+    this.visible = false
+  }
+
+  public isVisible(): boolean {
+    return this.visible
+  }
+
+  // ─── Internals ──────────────────────────────────────────────────────────
+
+  private stopTween(): void {
+    if (this.cancelTween) {
+      this.cancelTween()
+      this.cancelTween = null
+    }
+  }
+
+  private applyAlpha(a: number): void {
+    this.text.textFill.color = this.withAlpha(COLORS.textWarm, a)
+    this.text.outlineSettings.fill.color = this.outlineColor(a)
+    if (this.plate) this.plate.backgroundColor = this.withAlpha(COLORS.goldGlow, PLATE_ALPHA * a)
+  }
+
+  private outlineColor(a: number): vec4 {
+    return new vec4(1.0, 0.62, 0.22, 0.6 * a)
+  }
+
+  private withAlpha(c: vec4, a: number): vec4 {
+    return new vec4(c.x, c.y, c.z, a)
+  }
+
+  private resolveCamera(): void {
+    if (this.cameraObject) {
+      this.cameraTransform = this.cameraObject.getTransform()
+      return
+    }
+    const count = global.scene.getRootObjectsCount()
+    for (let i = 0; i < count; i++) {
+      const found = this.findCamera(global.scene.getRootObject(i))
+      if (found) {
+        this.cameraTransform = found.getTransform()
+        return
+      }
+    }
+    if (!this.warnedNoCamera) {
+      this.warnedNoCamera = true
+      print("[TreeDecoratorBannerUI] no camera found; billboarding disabled")
+    }
+  }
+
+  private findCamera(so: SceneObject): SceneObject | null {
+    if (so.getComponent("Component.Camera")) return so
+    const n = so.getChildrenCount()
+    for (let i = 0; i < n; i++) {
+      const f = this.findCamera(so.getChild(i))
+      if (f) return f
+    }
+    return null
+  }
+
+  /** Yaw-only: rotate the root so its +Z (text front) points toward the camera. */
+  private billboard(): void {
+    if (!this.visible || !this.cameraTransform) return
+    const tr = this.root.getTransform()
+    const camPos = this.cameraTransform.getWorldPosition()
+    const pos = tr.getWorldPosition()
+    const dx = camPos.x - pos.x
+    const dz = camPos.z - pos.z
+    if (dx * dx + dz * dz < 1e-4) return
+    const yaw = Math.atan2(dx, dz)
+    tr.setWorldRotation(quat.fromEulerAngles(0, yaw, 0))
+  }
+}

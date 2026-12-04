@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/a4d444f1-557c-48df-b721-cdb3601959d2>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> cc9ced7d-347e-4f25-a764-907dfc7995f3
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> cc9ced7d-347e-4f25-a764-907dfc7995f3
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 0426b53c-9617-472c-90cf-9623fbc226ff
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/0426b53c-9617-472c-90cf-9623fbc226ff>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: c4917d7c-2d84-45f1-8afe-3a9bd1ac8ade
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    fadeDurationSec: false
+    followOffset: false
+    followSmoothing: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      followOffset: !<Vec3> {x: 20.000000, y: -18.000000, z: -40.000000}
+      followSmoothing: !<float> 4.000000
+      fadeDurationSec: 0.400000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject cameraObject
+    - '// @input vec3 followOffset = {20,-18,-40} {"hint":"Offset in camera yaw frame: +x right, +y up, -z forward (cm)"}'
+    - '// @input float followSmoothing = 4 {"widget":"slider", "min":0.5, "max":15, "step":0.5}'
+    - // @input float fadeDurationSec = 0.4

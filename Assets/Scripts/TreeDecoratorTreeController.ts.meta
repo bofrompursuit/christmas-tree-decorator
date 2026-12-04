@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/8ef16927-32c1-44a1-9a3e-597ba521aef7>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5c68c767-34b0-4caa-8399-27d244fd4463
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5c68c767-34b0-4caa-8399-27d244fd4463
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> f1a68001-eded-43c4-b367-9426e001db7d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/f1a68001-eded-43c4-b367-9426e001db7d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 869b9180-4075-4508-bced-95b39af3197f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    attachSpacingCm: false
+    floorTreeDistanceCm: false
+    floorY: false
+    largeTreeDistanceCm: false
+    snapRadiusCm: false
+    tabletopDistanceCm: false
+    virtualTable: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - virtualTable: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      floorY: !<float> -160.000000
+      tabletopDistanceCm: !<float> 70.000000
+      floorTreeDistanceCm: !<float> 100.000000
+      largeTreeDistanceCm: !<float> 110.000000
+      snapRadiusCm: !<float> 12.000000
+      attachSpacingCm: !<float> 4.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject virtualTable {"hint":"Authored VirtualTable root"}'
+    - '// @input float floorY = -160 {"hint":"World Y of the floor (cm)"}'
+    - '// @input float tabletopDistanceCm = 70 {"hint":"Tabletop tree distance in front of the user (cm)"}'
+    - '// @input float floorTreeDistanceCm = 100 {"hint":"S and M floor tree distance (cm)"}'
+    - '// @input float largeTreeDistanceCm = 110 {"hint":"L floor tree distance (cm)"}'
+    - '// @input float snapRadiusCm = 12 {"hint":"Base snap radius (cm), scaled by min(treeScale, cap)"}'
+    - '// @input float attachSpacingCm = 4 {"hint":"Tree-unit cm between attach points along rings and between tiers"}'

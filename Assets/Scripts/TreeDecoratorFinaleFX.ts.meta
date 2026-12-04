@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/9644c6d3-6f97-452a-a25c-0b64ef6d77b5>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a30e74cc-ffd8-492e-9de0-8fc93a0c99f7
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a30e74cc-ffd8-492e-9de0-8fc93a0c99f7
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2469df91-8d85-45c7-afce-523f274b4746
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2469df91-8d85-45c7-afce-523f274b4746>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7352b282-8334-4b12-8112-09fa8a1a7e03
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    burstCount: false
+    burstRadiusCm: false
+    cameraObject: false
+    fairyLightCount: false
+    glowMaterial: false
+    lightColor: false
+    pulseBoost: false
+    snowCount: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - glowMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      fairyLightCount: !<float> 40.000000
+      lightColor: !<Vec4> {x: 1.000000, y: 0.820000, z: 0.450000, w: 1.000000}
+      pulseBoost: !<float> 2.000000
+      snowCount: !<float> 150.000000
+      burstCount: !<float> 60.000000
+      burstRadiusCm: !<float> 30.000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material glowMaterial {"hint":"Preferably an Unlit additive material. Fallback: clone of the tree GLB material."}'
+    - // @input float fairyLightCount = 40
+    - '// @input vec4 lightColor = {1,0.82,0.45,1} {"widget":"color"}'
+    - // @input float pulseBoost = 2
+    - // @input float snowCount = 150
+    - // @input float burstCount = 60
+    - // @input float burstRadiusCm = 30
+    - '// @input SceneObject cameraObject {"hint":"Used to centre the snow on the user. Fallback: findCameraObject()."}'

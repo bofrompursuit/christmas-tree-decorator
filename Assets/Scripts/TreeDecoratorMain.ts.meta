@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/2e36cb2c-07f7-4fa9-b364-e1d1e17b0738>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> aec3876b-1ac7-4424-9ad5-41e39d32ff77
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> aec3876b-1ac7-4424-9ad5-41e39d32ff77
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> bb9e398a-0f00-4b1f-91a6-85ffe75efe49
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/bb9e398a-0f00-4b1f-91a6-85ffe75efe49>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: b9b473df-6378-437b-8897-0ff9ddcad2a9
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audioController: false
+    bannerUI: false
+    debugAutoStart: false
+    debugColliders: false
+    decorationController: false
+    decorationPaletteUI: false
+    editTreeUI: false
+    finaleFX: false
+    ornamentCustomizerUI: false
+    paletteFollow: false
+    sizeSelectorUI: false
+    treeController: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      debugAutoStart: false
+      treeController: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      decorationController: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      paletteFollow: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      finaleFX: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      audioController: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      sizeSelectorUI: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      decorationPaletteUI: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      ornamentCustomizerUI: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
+      editTreeUI: !<MappingBased.AssignableType_9> 00000000-0000-0000-0000-000000000000
+      bannerUI: !<MappingBased.AssignableType_10> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool debugColliders {"hint":"Wireframe every collider for hit-zone diagnosis (takes effect on preview restart)"}'
+    - '// @input bool debugAutoStart {"hint":"Skip the size selector and spawn a Tabletop tree on start (debug only)"}'
+    - // @input AssignableType_1 treeController
+    - // @input AssignableType_2 decorationController
+    - // @input AssignableType_3 paletteFollow
+    - // @input AssignableType_4 finaleFX
+    - // @input AssignableType_5 audioController
+    - // @input AssignableType_6 sizeSelectorUI
+    - // @input AssignableType_7 decorationPaletteUI
+    - // @input AssignableType_8 ornamentCustomizerUI
+    - // @input AssignableType_9 editTreeUI
+    - // @input AssignableType_10 bannerUI

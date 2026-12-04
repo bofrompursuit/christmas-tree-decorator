@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/b986399e-66a8-4f61-b2a1-06229248a132>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c5f29e69-67f5-4d0f-b3b3-616683581cef
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c5f29e69-67f5-4d0f-b3b3-616683581cef
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 66d49d21-880e-4e67-855d-f36f1c356a78
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/66d49d21-880e-4e67-855d-f36f1c356a78>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5b7f9716-d3fc-42ab-9041-a03095eab900
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    musicVolume: false
+    playMusicOnStart: false
+    sfxVolume: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - musicVolume: 0.400000
+      sfxVolume: 0.900000
+      playMusicOnStart: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float musicVolume = 0.4 {"widget":"slider", "min":0, "max":1, "step":0.05}'
+    - '// @input float sfxVolume = 0.9 {"widget":"slider", "min":0, "max":1, "step":0.05}'
+    - // @input bool playMusicOnStart = true
