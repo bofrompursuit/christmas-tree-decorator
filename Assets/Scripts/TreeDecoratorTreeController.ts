@@ -10,6 +10,8 @@
  * Must not: create UI, Text components, audio, or call into sibling ScriptComponents.
  *           Never setLocalScale on a prefab instance (only on wrapper SceneObjects).
  */
+import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable";
+import { InteractableManipulation } from "InteractionKit.lspkg/Components/Interaction/InteractableManipulation/InteractableManipulation";
 import {
     SIZE_TABLE,
     isValidSize,
@@ -154,6 +156,7 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         const rt = this.getSceneObject().getTransform();
         rt.setWorldPosition(base);
         rt.setWorldRotation(quat.quatIdentity());
+        this.ensureDrag(spec.scale);
 
         if (this.hasTable()) this.virtualTable.enabled = spec.onTable;
 
@@ -184,6 +187,47 @@ export class TreeDecoratorTreeController extends BaseScriptComponent {
         }
         this.attached = [];
         for (let i = 0; i < this.used.length; i++) this.used[i] = false;
+    }
+
+    // ---------- Tree drag: grab the tree and drop it on the table or floor ----------
+    private dragCollider: ColliderComponent | null = null;
+    private dragManip: InteractableManipulation | null = null;
+
+    private ensureDrag(scale: number): void {
+        const so = this.getSceneObject();
+        if (!this.dragCollider) {
+            this.dragCollider = so.createComponent("Physics.ColliderComponent") as ColliderComponent;
+            this.dragCollider.fitVisual = false;
+            const interactable = so.createComponent(Interactable.getTypeName()) as Interactable;
+            this.dragManip = so.createComponent(InteractableManipulation.getTypeName()) as InteractableManipulation;
+            this.dragManip.setNewInteractable(interactable);
+            this.dragManip.setCanScale(false);
+            this.dragManip.setCanRotate(false);
+            this.dragManip.onManipulationEnd.add(() => this.dropOnSurface());
+        }
+        // box around the trunk/lower branches, in TreeRoot local space (cm)
+        const box = Shape.createBoxShape();
+        box.size = new vec3(20 * scale, 50 * scale, 20 * scale); // centred on the base; lower half sits under the surface
+        this.dragCollider.shape = box;
+        this.setDragEnabled(true);
+    }
+
+    setDragEnabled(on: boolean): void {
+        if (this.dragCollider) this.dragCollider.enabled = on;
+        if (this.dragManip) this.dragManip.enabled = on;
+    }
+
+    private dropOnSurface(): void {
+        const t = this.getSceneObject().getTransform();
+        const p = t.getWorldPosition();
+        let y = this.floorY;
+        if (this.onTable && this.hasTable()) {
+            const tp = this.virtualTable.getTransform().getWorldPosition();
+            if (Math.abs(p.x - tp.x) <= 40 && Math.abs(p.z - tp.z) <= 30) y = this.floorY + TABLE_HEIGHT_CM;
+        }
+        t.setWorldPosition(new vec3(p.x, y, p.z));
+        t.setWorldRotation(quat.quatIdentity());
+        print("[TreeController] tree dropped at " + v3str(t.getWorldPosition()) + (y > this.floorY ? " (table)" : " (floor)"));
     }
 
     // ---------- State queries ----------

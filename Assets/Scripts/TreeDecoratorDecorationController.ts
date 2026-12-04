@@ -352,6 +352,8 @@ export class TreeDecoratorDecorationController extends BaseScriptComponent {
             tr.setLocalScale(vec3.one());
             this.applyVisualScale(it);
             const placed = this.tree!.attachDecoration(it.wrapper, snap.index);
+            // hang from the top (loop/hook) instead of sitting centred on the branch
+            it.visual.getTransform().setLocalPosition(new vec3(0, -DECORATION_AABB_CM[it.kind].y / 2, 0));
             const rec: AttachRecord = { kind: it.kind, attachIndex: snap.index, worldPos: placed };
             if (it.kind === "Ornament") {
                 rec.color = this.colorName;
